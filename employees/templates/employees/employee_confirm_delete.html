@@ -1,0 +1,31 @@
+{% extends 'employees/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-5">
+        <div class="card">
+            <div class="card-header py-3 bg-danger text-white">
+                <h5 class="mb-0"><i class="fas fa-trash me-2"></i>Confirm Delete</h5>
+            </div>
+            <div class="card-body p-4 text-center">
+                <i class="fas fa-exclamation-triangle fa-3x text-danger mb-3"></i>
+                <p class="fs-5">Are you sure you want to delete</p>
+                <h5 class="fw-bold text-danger">{{ employee.emp_name }}</h5>
+                <p class="text-muted">{{ employee.emp_department }} — {{ employee.emp_loc }}</p>
+
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="d-flex justify-content-center gap-3 mt-4">
+                        <a href="{% url 'employee_list' %}" class="btn btn-secondary">
+                            <i class="fas fa-times me-1"></i>Cancel
+                        </a>
+                        <button type="submit" class="btn btn-danger">
+                            <i class="fas fa-trash me-1"></i>Yes, Delete
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
